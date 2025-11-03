@@ -1,0 +1,77 @@
+# ===============================================================
+# === FULL PROJECT: CI/CD Pipeline using GitHub Actions (Node.js)
+# ===============================================================
+
+# ---------- 1️⃣ FILE PATH ----------
+# Save this file as:
+# .github/workflows/main.yml
+# ---------------------------------------------------------------
+
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main  # Trigger workflow on every push to main branch
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Node.js environment
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # Step 3: Install dependencies
+      - name: Install Dependencies
+        run: npm install
+
+      # Step 4: Run tests
+      - name: Run Tests
+        run: npm test --if-present
+
+      # Step 5: Build project
+      - name: Build Project
+        run: npm run build
+
+      # Optional Step 6: Upload build artifacts (for verification)
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: build/
+
+      # Optional Step 7: Deploy to GitHub Pages (example)
+      # Uncomment this if you want to auto-deploy your React app
+      # Make sure you have "gh-pages" branch and homepage set in package.json
+      # and that you have run: npm install gh-pages --save-dev
+      #
+      # - name: Deploy to GitHub Pages
+      #   uses: peaceiris/actions-gh-pages@v3
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     publish_dir: ./build
+
+# ---------------------------------------------------------------
+# ✅ HOW IT WORKS
+# ---------------------------------------------------------------
+# 1. Triggers every time you push to "main".
+# 2. Checks out your repository code.
+# 3. Sets up Node.js environment.
+# 4. Installs dependencies and runs tests (npm test).
+# 5. Builds the app (npm run build).
+# 6. Optionally deploys the build folder to GitHub Pages.
+
+# ---------------------------------------------------------------
+# ✅ EXPECTED OUTPUT
+# ---------------------------------------------------------------
+# • Automated testing and build on every push.
+# • Workflow visible in GitHub “Actions” tab.
+# • Build artifacts uploaded or deployed automatically.
